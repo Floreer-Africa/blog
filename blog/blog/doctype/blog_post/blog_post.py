@@ -240,7 +240,6 @@ class BlogPost(WebsiteGenerator):
 
 def get_list_context(context=None):
 	list_context = frappe._dict(
-		get_list=get_blog_list,
 		no_breadcrumbs=True,
 		hide_filters=True,
 		# show_search = True,
@@ -418,7 +417,7 @@ def get_blog_list(doctype, txt=None, filters=None, limit_start=0, limit_page_len
 
 # Guest access is intended: /blog is public, and this returns only published posts.
 # nosemgrep: frappe-semgrep-rules.rules.security.guest-whitelisted-method
-@frappe.whitelist(allow_guest=True, methods=["GET"])
+@frappe.whitelist(allow_guest=True, methods=["GET"], rate_limit=None)
 def get_more_posts(
 	limit_start: int = 0,
 	category: str | None = None,
